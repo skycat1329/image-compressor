@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moldify - A modern, client-side glassmorphic image compressor. Compress, resize, and convert JPEG, PNG, and WebP images locally in your browser with no quality loss.">
+    <meta name="keywords" content="Moldify, image compressor, glassmorphism UI, client-side image compression, webp converter, compress jpeg online, resize png, image optimizer">
+    <meta name="author" content="Akash Maurya">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://moldify.app/">
+    <meta name="google-site-verification" content="YLeIUVvjgs2zgz2XIPIls4CWkWrCn5XRdnKt-1OQN3Y" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://moldify.app/">
+    <meta property="og:title" content="Moldify | Glassmorphic Image Compressor & Web Optimizer">
+    <meta property="og:description" content="Compress and optimize your images in a stunning glassmorphic client-side interface. Privacy guaranteed with zero-server uploads.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://moldify.app/">
+    <meta property="twitter:title" content="Moldify | Glassmorphic Image Compressor & Web Optimizer">
+    <meta property="twitter:description" content="Compress and optimize your images in a stunning glassmorphic client-side interface. Privacy guaranteed with zero-server uploads.">
+
+    <!-- Schema.json for strict SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Moldify",
+      "url": "https://moldify.app/",
+      "description": "A premium glassmorphic client-side image compressor and format converter.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "creator": {
+        "@type": "Person",
+        "name": "Akash Maurya"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How does Moldify compress images locally?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Moldify uses your browser's native Canvas API to scale and compress files entirely on the client side. No data is ever sent to external servers, guaranteeing total privacy."
+        }
+      },{
+        "@type": "Question",
+        "name": "What image formats are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Moldify supports WebP, JPEG, PNG, SVG, and GIF formats, and allows you to easily convert between them."
+        }
+      },{
+        "@type": "Question",
+        "name": "Is Moldify free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Moldify is a 100% free web utility with no file upload limits or subscription requirements."
+        }
+      }]
+    }
+    </script>
+
+    <title>Moldify | Premium Glassmorphic Image Compressor & Web Optimizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Glassmorphic Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <h1>Moldify</h1>
+            </div>
+            <p class="subtitle">Squeeze, optimize, and convert images client-side. Fast, secure, and fully interactive.</p>
+        </header>
+
+        <main>
+            <!-- Upload Drop Zone -->
+            <section class="upload-section glass-card" id="drop-zone" aria-label="Image Upload Area">
+                <input type="file" id="file-input" accept="image/*" style="display: none;" aria-label="Upload Image File">
+                <div class="upload-content">
+                    <div class="icon-wrapper glass-icon">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h2>Drag & drop your image here</h2>
+                    <p>Supports WebP, JPEG, PNG, SVG, and GIF</p>
+                    <button class="btn btn-primary" id="browse-btn" type="button">Browse Files</button>
+                </div>
+            </section>
+
+            <!-- Editor Workspace -->
+            <section class="editor-section" id="editor-workspace" style="display: none;" aria-label="Image Editor Workspace">
+                <div class="editor-grid">
+                    <!-- Left: Preview / Comparison -->
+                    <div class="preview-panel glass-card">
+                        <div class="card-header">
+                            <h2>Live Comparison</h2>
+                            <div class="badge-group" role="group" aria-label="Image comparison labels">
+                                <span class="badge badge-original">Original</span>
+                                <span class="badge badge-compressed">Optimized</span>
+                            </div>
+                        </div>
+                        <div class="comparison-container glass-image-box" id="comparison-container">
+                            <div class="image-wrapper original-wrapper">
+                                <img id="img-original" alt="Original raw image preview to compare">
+                            </div>
+                            <div class="image-wrapper compressed-wrapper" id="compressed-wrapper">
+                                <img id="img-compressed" alt="Compressed optimized image preview to compare">
+                            </div>
+                            <!-- Comparison Slider Handle -->
+                            <div class="slider-handle" id="slider-handle" role="slider" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Image comparison slider">
+                                <div class="handle-line"></div>
+                                <div class="handle-button glass-handle">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                                    </svg>
+                                </div>
+                                <div class="handle-line"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-bar glass-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Original Size</span>
+                                <strong class="metric-value" id="original-size">0 KB</strong>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric highlight">
+                                <span class="metric-label">Optimized Size</span>
+                                <strong class="metric-value" id="compressed-size">0 KB</strong>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric savings">
+                                <span class="metric-label">Savings</span>
+                                <strong class="metric-value" id="savings-percent">0%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Control Panel -->
+                    <div class="controls-panel glass-card">
+                        <h2>Optimization Settings</h2>
+                        
+                        <div class="control-group">
+                            <label for="rename-input">Rename Filename</label>
+                            <div class="input-wrapper glass-input-wrapper">
+                                <input type="text" id="rename-input" placeholder="Enter custom filename" aria-describedby="filename-ext">
+                                <span class="file-ext" id="filename-ext">.webp</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="format-select">Output Format</label>
+                            <select id="format-select" class="glass-select">
+                                <option value="image/webp" selected>WebP (Recommended)</option>
+                                <option value="image/jpeg">JPEG (High Compatibility)</option>
+                                <option value="image/png">PNG (Lossless / Transparent)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group" id="quality-control">
+                            <div class="label-with-value">
+                                <label for="quality-range">Compression Quality</label>
+                                <span class="value-display glass-badge" id="quality-val">80%</span>
+                            </div>
+                            <input type="range" id="quality-range" min="5" max="100" value="80" class="glass-range">
+                        </div>
+
+                        <div class="control-group">
+                            <div class="label-with-value">
+                                <label for="resize-toggle">Resize Image Dimensions</label>
+                                <div class="toggle-switch glass-switch">
+                                    <input type="checkbox" id="resize-toggle">
+                                    <label for="resize-toggle" class="switch-slider" aria-hidden="true"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="resize-inputs disabled" id="resize-inputs-container">
+                                <div class="input-box">
+                                    <label for="resize-width">Width (px)</label>
+                                    <input type="number" id="resize-width" min="1" disabled class="glass-input">
+                                </div>
+                                <div class="link-dims" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                    </svg>
+                                </div>
+                                <div class="input-box">
+                                    <label for="resize-height">Height (px)</label>
+                                    <input type="number" id="resize-height" min="1" disabled class="glass-input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="actions-group">
+                            <button class="btn btn-primary btn-block glass-btn-action" id="download-btn" type="button">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Download Optimized Image
+                            </button>
+                            <button class="btn btn-secondary btn-block glass-btn-secondary" id="reset-btn" type="button">
+                                Compress Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEO Content Section (Rich Text Guide & FAQ) -->
+            <section class="seo-guide-section glass-card" aria-label="Image Compression Guide and FAQs">
+                <h2>Optimizing Images for Web Performance: A Complete Guide</h2>
+                <p>In modern web design, speed is critical. High-resolution images account for the majority of a website's payload size, leading to slower page loads, higher bounce rates, and lower search rankings on Google. <strong>Moldify</strong> offers a fast, zero-install, 100% private solution to optimize your visual assets directly in the browser.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>Why Use WebP?</h3>
+                        <p>WebP is a modern image format developed by Google that provides superior lossless and lossy compression. WebP images are typically 26% smaller than PNGs and 30% smaller than JPEGs while maintaining identical visual quality.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Client-Side Privacy</h3>
+                        <p>Unlike other online image compressors, Moldify compresses your files locally using your browser's canvas sandbox. Your images are never uploaded to any database, safeguarding confidential documents or personal scans.</p>
+                    </div>
+                </div>
+
+                <div class="faq-container">
+                    <h3>Frequently Asked Questions</h3>
+                    <details class="faq-item">
+                        <summary>How does local client-side image compression work?</summary>
+                        <div class="faq-answer">
+                            <p>Moldify utilizes your browser's native HTML5 Canvas API. When you select an image, it is drawn onto an invisible canvas element at your specified resolution and output as a compressed blob object. This allows instant compression without server latency.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Will compressing PNGs make them transparent?</summary>
+                        <div class="faq-answer">
+                            <p>Yes. If you compress transparency-supported PNG images, Moldify preserves the alpha channel (transparent background) during compression and export.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does Moldify store my images?</summary>
+                        <div class="faq-answer">
+                            <p>No. Your files are processed strictly inside your computer's RAM using the browser. Moldify is serverless, making it impossible to capture, store, or view your uploads.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with <span class="heart" aria-label="love">♥</span> by <a href="https://github.com/akashmaurya" target="_blank" rel="noopener noreferrer">Akash Maurya</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
